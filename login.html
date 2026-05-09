@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In – AppointEase</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <div class="auth-wrapper">
+    <div class="auth-card">
+
+      <div class="brand">
+        <h2>AppointEase</h2>
+        <p>Sign in to your account</p>
+      </div>
+
+      <div id="login-alert" class="alert"></div>
+
+      <form id="login-form" novalidate>
+
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            placeholder="you@example.com"
+            autocomplete="email"
+          />
+          <span id="email-error" class="field-error"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input
+            type="password"
+            id="password"
+            name="password"
+            placeholder="Enter your password"
+            autocomplete="current-password"
+          />
+          <span id="password-error" class="field-error"></span>
+        </div>
+
+        <button type="submit" id="login-btn" class="btn-submit">Sign In</button>
+
+      </form>
+
+      <p style="margin-top:1.25rem; font-size:.85rem; color:#6b7280; text-align:center;">
+        Demo credentials:<br>
+        <code>admin@appointease.com</code> / <code>Admin@123</code>
+      </p>
+
+    </div>
+  </div>
+
+  <script src="js/auth.js"></script>
+  <script>
+    document.getElementById('login-form').addEventListener('submit', handleLogin);
+
+    // Redirect if already logged in
+    if (getSession()) window.location.href = 'dashboard.html';
+  </script>
+</body>
+</html>
