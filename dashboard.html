@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard – AppointEase</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <div class="dashboard-layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <span class="sidebar-logo">AppointEase</span>
+      <nav>
+        <a href="dashboard.html" class="active">📊 &nbsp;Dashboard</a>
+        <a href="#">📅 &nbsp;Appointments</a>
+        <a href="#">👤 &nbsp;Profile</a>
+        <a href="#">⚙️ &nbsp;Settings</a>
+      </nav>
+      <button class="logout-btn" onclick="logout()">🚪 &nbsp;Sign Out</button>
+    </aside>
+
+    <!-- Main -->
+    <main class="main-content">
+
+      <div class="welcome-banner">
+        <div>
+          <h2>Welcome back, <span id="greeting-name">User</span>!</h2>
+          <p>Here's a summary of your appointments today.</p>
+        </div>
+        <span style="font-size:2.5rem;">👋</span>
+      </div>
+
+      <div class="page-header">
+        <h1>Dashboard</h1>
+        <p>Logged in as: <strong id="user-name"></strong></p>
+      </div>
+
+      <!-- Stats -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-label">Total Appointments</div>
+          <div class="stat-value">24</div>
+          <div class="stat-sub">+3 this week</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Pending</div>
+          <div class="stat-value">5</div>
+          <div class="stat-sub">Awaiting confirmation</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Confirmed</div>
+          <div class="stat-value">17</div>
+          <div class="stat-sub">Ready to go</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Cancelled</div>
+          <div class="stat-value">2</div>
+          <div class="stat-sub">This month</div>
+        </div>
+      </div>
+
+      <!-- Recent appointments table -->
+      <p class="section-title">Recent Appointments</p>
+      <div class="appointments-table">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Patient / Client</th>
+              <th>Service</th>
+              <th>Date & Time</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>001</td>
+              <td>Maria Santos</td>
+              <td>General Checkup</td>
+              <td>May 8, 2026 – 9:00 AM</td>
+              <td><span class="badge confirmed">Confirmed</span></td>
+            </tr>
+            <tr>
+              <td>002</td>
+              <td>Jose Reyes</td>
+              <td>Dental Cleaning</td>
+              <td>May 8, 2026 – 10:30 AM</td>
+              <td><span class="badge pending">Pending</span></td>
+            </tr>
+            <tr>
+              <td>003</td>
+              <td>Ana Cruz</td>
+              <td>Eye Examination</td>
+              <td>May 9, 2026 – 2:00 PM</td>
+              <td><span class="badge confirmed">Confirmed</span></td>
+            </tr>
+            <tr>
+              <td>004</td>
+              <td>Carlos Lim</td>
+              <td>Blood Test</td>
+              <td>May 10, 2026 – 8:00 AM</td>
+              <td><span class="badge cancelled">Cancelled</span></td>
+            </tr>
+            <tr>
+              <td>005</td>
+              <td>Rosa Garcia</td>
+              <td>Follow-up Consult</td>
+              <td>May 11, 2026 – 3:30 PM</td>
+              <td><span class="badge pending">Pending</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+    </main>
+  </div>
+
+  <script src="js/auth.js"></script>
+  <script>
+    initDashboard();
+  </script>
+</body>
+</html>
